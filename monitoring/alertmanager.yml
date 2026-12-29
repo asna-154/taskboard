@@ -1,0 +1,21 @@
+# Put the real App Password in this file only on the master machine.
+# Never push it to GitHub.
+global:
+  smtp_smarthost: smtp.gmail.com:587
+  smtp_from: YOUR_GMAIL
+  smtp_auth_username: YOUR_GMAIL
+  smtp_auth_password: "YOUR_APP_PASSWORD"
+  smtp_require_tls: true
+
+route:
+  receiver: email
+  group_by: [alertname]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 3h
+
+receivers:
+  - name: email
+    email_configs:
+      - to: RECEIVER_EMAIL
+        send_resolved: true

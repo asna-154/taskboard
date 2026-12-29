@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskBoard</title>
+  <style>
+    body { font-family: Arial, sans-serif; color: #222; background: #eef1f4; margin: 0; }
+    main { max-width: 620px; margin: 40px auto; background: #fff; padding: 32px; }
+    h1 { margin-top: 0; }
+    .add { display: flex; gap: 8px; margin-bottom: 20px; }
+    .add input { flex: 1; padding: 10px; font-size: 16px; }
+    button { padding: 8px 14px; cursor: pointer; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #ddd; }
+    ul { list-style: none; padding: 0; }
+    .error { background: #fde8e8; padding: 12px; }
+    footer { color: #59636d; font-size: 13px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>TaskBoard</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form class="add" method="post" action="/add">
+    <input name="title" maxlength="200" placeholder="New task" aria-label="New task" required>
+    <button>Add</button>
+  </form>
+  <ul>
+    {% for id, title, created_at in tasks %}
+    <li><span>{{ title }}</span>
+      <form method="post" action="/delete/{{ id }}"><button>Delete</button></form></li>
+    {% else %}
+    <li>No tasks yet.</li>
+    {% endfor %}
+  </ul>
+  <footer>Served by pod {{ pod }} | Response delay: {{ delay }} s</footer>
+</main>
+</body>
+</html>
